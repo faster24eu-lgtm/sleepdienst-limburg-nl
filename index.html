@@ -21,7 +21,7 @@
 <meta name="description" content="Pech in Limburg? Een sleepwagen uit de buurt, van Maastricht tot Venlo. Dag en nacht bereikbaar, prijs afgesproken voordat we vertrekken. Bel direct.">
 <link rel="canonical" href="https://sleepdienst-limburg.nl/">
 <meta name="robots" content="index,follow">
-<meta name="theme-color" content="#0d2f5e">
+<meta name="theme-color" content="#1565c0">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="nl_NL">
@@ -73,151 +73,242 @@
   ]
 }
 </script>
+<link rel="preload" href="assets/fonts/poppins-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{--blue:#0d2f5e;--blue-2:#16457f;--ink:#14171c;--muted:#555b66;--line:#dde1e7;--paper:#f4f6f9;--yellow:#f8c300;--yellow-d:#c99a00;--red:#c8102e}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding-bottom:86px}
-img{max-width:100%}
-.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
-a{color:var(--blue-2)}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/poppins-400-latin.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/poppins-700-latin.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/poppins-800-latin.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-style:italic;font-weight:800;font-display:swap;src:url(assets/fonts/poppins-800i-latin.woff2) format('woff2')}
+:root{--navy:#0b2a5b;--navy2:#071d40;--blue:#1565c0;--blue2:#0d47a1;--sky:#e8f3fd;--yellow:#ffc928;--yellow2:#f2b705;--red:#e53935;--green:#2eb872;--text:#1d2b3f;--muted:#5d6b80;--line:#e2e8f0;--r:14px;--shadow:0 18px 45px rgba(11,42,91,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Poppins,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#fff;color:var(--text);line-height:1.6;overflow-x:hidden;padding-bottom:84px}
+a{color:inherit;text-decoration:none}
+img,svg{display:block;max-width:100%}
+.container{width:min(calc(100% - 32px),1180px);margin:auto}
+.ico{width:20px;height:20px;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:0 22px;border-radius:10px;font-weight:700;font-size:.98rem;border:2px solid transparent;transition:.2s;white-space:nowrap}
+.btn-yellow{background:var(--yellow);color:var(--navy)}.btn-yellow:hover{background:var(--yellow2);transform:translateY(-2px)}
+.btn-navy{background:var(--navy);color:#fff}.btn-navy:hover{background:var(--navy2);transform:translateY(-2px)}
+.hl{position:relative;display:inline-block;z-index:0}
+.hl:before{content:"";position:absolute;inset:-4px -10px;border:2.5px solid var(--yellow);border-radius:50%;transform:rotate(-3deg);z-index:-1}
+.eyebrow{color:var(--blue);font-weight:700;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+h2.title{font-size:clamp(1.6rem,3.4vw,2.4rem);line-height:1.2;color:var(--navy);font-weight:800}
+.lead{color:var(--muted);max-width:680px;margin-top:10px}
+.center{text-align:center}.center .lead{margin-left:auto;margin-right:auto}
+section{padding:64px 0}
 
-/* header */
-header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
-header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:62px;gap:12px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
-.brand .mark{width:38px;height:38px;border-radius:9px;background:var(--blue);display:flex;align-items:center;justify-content:center;flex:none}
-.brand .mark svg{width:24px;height:24px}
-.brand span{display:flex;flex-direction:column;line-height:1.05}
-.brand strong{font-size:18px;font-weight:900;letter-spacing:-.01em}
-.brand small{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
-.hcall{display:none;align-items:center;gap:8px;background:var(--yellow);color:var(--ink);text-decoration:none;font-weight:900;padding:10px 16px;border-radius:10px;white-space:nowrap}
-.hcall svg{width:18px;height:18px}
+/* topbar + nav */
+.topbar{background:var(--navy2);color:#fff;font-size:.78rem}
+.topbar .container{display:flex;justify-content:center;gap:12px 30px;padding:8px 0;flex-wrap:wrap}
+.topbar span{display:inline-flex;align-items:center;gap:6px}.topbar svg{width:15px;height:15px;color:var(--yellow)}
+.topbar .hide-s{display:none}
+.navwrap{position:sticky;top:0;z-index:40;background:var(--blue);box-shadow:0 4px 18px rgba(7,29,64,.18)}
+.nav{display:flex;align-items:center;justify-content:space-between;min-height:68px;gap:12px}
+.logo{display:flex;align-items:center;gap:8px;color:#fff;font-weight:800;font-style:italic;font-size:1.02rem;letter-spacing:-.01em;line-height:1;white-space:nowrap}
+.logo svg{width:32px;height:22px;color:#fff;flex:none}
+@media (min-width:400px){.logo{font-size:1.18rem;gap:10px}.logo svg{width:38px;height:26px}}
+.logo em{color:var(--yellow)}
+.nav .btn{min-height:44px;padding:0 16px;font-size:.9rem}
+.nav .num{display:none}
 
 /* hero */
-.hero{position:relative;background:var(--blue) center/cover no-repeat;color:#fff;overflow:hidden}
-.hero:before{content:"";position:absolute;inset:0;background:url(assets/img/sleepwagen-limburg-1200.webp) 30% 60%/cover no-repeat;opacity:.55}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,47,94,.35),rgba(13,47,94,.85))}
-.hero .wrap{position:relative;z-index:1;padding-top:26px;padding-bottom:30px}
-.card{background:rgba(255,255,255,.97);color:var(--ink);border-radius:18px;padding:22px 20px;max-width:560px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
-.pill{display:inline-flex;align-items:center;gap:8px;background:#fff6d6;border:1px solid #f3dc87;border-radius:999px;padding:5px 12px 5px 5px;font-size:13px;font-weight:800;margin-bottom:14px}
-.pill b{background:var(--yellow);border-radius:999px;padding:3px 9px}
-h1{font-size:31px;line-height:1.1;letter-spacing:-.02em;margin:0 0 10px;font-weight:900}
-.lead{font-size:17px;color:var(--muted);margin:0 0 18px}
-.lead strong{color:var(--ink)}
-.call{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:60px;padding:14px 16px;background:var(--yellow);color:var(--ink);font-size:20px;font-weight:900;text-decoration:none;border-radius:12px;box-shadow:0 3px 0 var(--yellow-d);white-space:nowrap}
-.call:active{transform:translateY(2px);box-shadow:0 1px 0 var(--yellow-d)}
-.call svg{width:24px;height:24px;flex:none}
-.call small{display:block;font-size:13px;font-weight:700}
-.under{display:flex;flex-wrap:wrap;gap:6px 14px;margin:14px 0 0;padding:0;list-style:none;font-size:14px;font-weight:700;color:var(--muted)}
-.under li:before{content:"✓ ";color:#1a8f3c;font-weight:900}
+.hero{position:relative;background:var(--blue);color:#fff;padding:40px 0 140px;overflow:hidden}
+.hero:before{content:"";position:absolute;right:-180px;top:-200px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.14),transparent 65%)}
+.hero-grid{display:grid;gap:30px;align-items:center;position:relative;z-index:1}
+.hero h1{font-size:clamp(2rem,4.6vw,3.3rem);line-height:1.12;font-weight:800;margin-bottom:16px;letter-spacing:-.02em}
+.hero h1 span{color:var(--yellow)}
+.hero p{font-size:1.03rem;opacity:.93;max-width:540px;margin-bottom:24px}
+.hero p strong{color:#fff}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.actions .btn{flex:1 1 100%}
+.trust{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:24px;font-size:.85rem}
+.trust span{display:inline-flex;align-items:center;gap:7px}.trust svg{width:18px;height:18px;color:var(--yellow)}
+.photo{position:relative}
+.photo img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:50% 80%;border-radius:18px;border:5px solid rgba(255,255,255,.18);box-shadow:0 25px 40px rgba(7,29,64,.35)}
+.badge{position:absolute;left:-6px;top:-14px;width:96px;height:96px;border-radius:50%;background:var(--navy);border:4px solid var(--yellow);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-8deg);box-shadow:0 10px 20px rgba(7,29,64,.35);line-height:1}
+.badge b{font-size:1.5rem;font-weight:800;font-style:italic;color:var(--yellow)}
+.badge small{font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-top:3px}
 
-/* sections */
-section{padding:38px 0}
-.white{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-h2{font-size:25px;line-height:1.15;margin:0 0 8px;font-weight:900;letter-spacing:-.01em}
-.intro{color:var(--muted);margin:0 0 20px;max-width:720px}
-.grid{display:grid;gap:12px}
-.svc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;border-top:4px solid var(--yellow)}
-.white .svc{background:var(--paper)}
-.svc h3{margin:0 0 6px;font-size:18px}
-.svc p{margin:0;color:var(--muted);font-size:15px}
-.vehicles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.vehicles li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-weight:700;font-size:15px;line-height:1.3}
-.vehicles li:before{content:"✓";color:#1a8f3c;font-weight:900;margin-right:6px}
-.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:14px}
-.steps li{counter-increment:s;position:relative;padding:2px 0 2px 52px;min-height:40px}
-.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:38px;height:38px;border-radius:50%;background:var(--blue);color:#fff;font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center}
-.steps strong{display:block;font-size:17px}
-.steps span{color:var(--muted);font-size:15px}
-.usp{display:grid;gap:12px}
-.usp div{background:var(--blue);color:#fff;border-radius:14px;padding:18px}
-.usp strong{display:block;font-size:18px;margin-bottom:4px}
-.usp span{color:#c9d6ea;font-size:15px}
-.towns{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-.towns li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-weight:700;font-size:14px}
-.towns li.big{background:var(--blue);color:#fff;border-color:var(--blue)}
-.roads{margin:18px 0 0;font-size:15px;color:var(--muted)}
-.roads b{display:inline-block;background:var(--red);color:#fff;border-radius:5px;padding:1px 7px;margin:2px 2px 2px 0;font-size:13px}
-.prose p{margin:0 0 14px;max-width:760px}
-.faq details{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
-.faq summary{cursor:pointer;padding:15px 44px 15px 16px;font-weight:800;font-size:16px;list-style:none;position:relative}
+/* services */
+.services{position:relative;z-index:2;margin-top:-100px;padding:0 0 30px}
+.svc-grid{display:grid;gap:20px}
+.svc{background:#fff;border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;transition:.25s}
+.svc:hover{transform:translateY(-5px)}
+.svc-head{background:var(--yellow);color:var(--navy);display:flex;align-items:center;gap:12px;padding:15px 20px;font-weight:800;font-size:1.06rem}
+.svc-head svg{width:28px;height:28px;flex:none}
+.svc-body{padding:20px;display:flex;flex-direction:column;flex:1}
+.svc-body p{color:var(--muted);font-size:.92rem;margin-bottom:12px}
+.svc-body p b{color:var(--text)}
+.ticks{list-style:none;display:grid;gap:6px;margin-bottom:16px;font-size:.88rem}
+.ticks li{display:flex;gap:8px;align-items:flex-start}
+.ticks li:before{content:"";flex:none;width:18px;height:18px;margin-top:2px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/11px no-repeat}
+.svc-body .btn{margin-top:auto;align-self:flex-start;min-height:44px;font-size:.88rem}
+
+/* vehicles */
+.vehicles{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:30px;text-align:left}
+.vehicles li{background:var(--sky);border-radius:12px;padding:13px 14px;font-weight:700;font-size:.9rem;color:var(--navy);line-height:1.3;display:flex;gap:9px;align-items:flex-start}
+.vehicles li:before{content:"";flex:none;width:8px;height:8px;margin-top:6px;border-radius:50%;background:var(--yellow2)}
+
+/* steps + why */
+.alt{background:#f6f9fd}
+.why{display:grid;gap:40px;margin-top:40px}
+.steps{list-style:none;counter-reset:s;display:grid;gap:18px}
+.steps li{counter-increment:s;position:relative;padding-left:58px;min-height:44px}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;background:var(--yellow);color:var(--navy);font-weight:800;font-size:1.1rem;display:grid;place-items:center}
+.steps strong{display:block;color:var(--navy);font-size:1.02rem}
+.steps span{color:var(--muted);font-size:.92rem}
+.features{display:grid;gap:22px}
+.feat{display:flex;gap:14px}
+.feat .fi{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.feat .fi svg{width:22px;height:22px}
+.feat h3{font-size:1.02rem;color:var(--navy);margin-bottom:3px}
+.feat p{font-size:.9rem;color:var(--muted)}
+
+/* area */
+.towns{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin-top:28px}
+.towns li{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:700;font-size:.85rem;color:var(--navy)}
+.towns li.big{background:var(--blue);border-color:var(--blue);color:#fff}
+.roads{margin-top:20px;font-size:.92rem;color:var(--muted)}
+.roads b{display:inline-block;background:var(--red);color:#fff;border-radius:6px;padding:1px 8px;margin:3px 2px 3px 0;font-size:.8rem}
+
+/* prose */
+.prose p{color:var(--muted);margin-top:14px;max-width:780px}
+
+/* cta */
+.cta{background:var(--blue);color:#fff;position:relative;overflow:hidden;text-align:center}
+.cta:before{content:"";position:absolute;left:-200px;bottom:-260px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.12),transparent 65%)}
+.cta .container{position:relative}
+.cta h2{font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.2;font-weight:800;margin-bottom:12px}
+.cta p{opacity:.92;margin:0 auto 24px;max-width:540px}
+.cta .btn{font-size:1.1rem;min-height:58px;padding:0 30px}
+
+/* faq */
+.faq-grid{display:grid;gap:30px;margin-top:10px}
+.faq details{border:1.5px solid var(--blue);border-radius:10px;margin-bottom:12px;background:#fff;overflow:hidden}
+.faq summary{cursor:pointer;list-style:none;padding:15px 18px;font-weight:700;color:var(--navy);display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:.95rem}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary:after{content:"+";position:absolute;right:16px;top:11px;font-size:22px;font-weight:400}
-.faq details[open] summary:after{content:"–"}
-.faq p{margin:0;padding:0 16px 16px;color:#333}
-.final{background:var(--blue);color:#fff;text-align:center}
-.final h2{color:#fff}
-.final p{color:#c9d6ea;margin:0 auto 18px;max-width:560px}
-.final .call{max-width:420px;margin:0 auto}
-footer{padding:22px 0;font-size:13px;color:#6b717c;text-align:center}
-footer a{color:#6b717c}
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -4px 14px rgba(0,0,0,.08)}
-.bar .call{max-width:560px;margin:0 auto;min-height:54px;font-size:19px}
-a:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.faq summary:after{content:"";flex:none;width:10px;height:10px;border-right:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(45deg);transition:.2s;margin-top:-4px}
+.faq details[open] summary{background:var(--blue);color:#fff}
+.faq details[open] summary:after{transform:rotate(-135deg);border-color:#fff;margin-top:4px}
+.faq details p{padding:14px 18px 16px;color:var(--muted);font-size:.93rem}
+.faq-side{background:var(--navy);color:#fff;border-radius:var(--r);padding:26px}
+.faq-side h3{font-size:1.25rem;font-weight:800;margin-bottom:8px}
+.faq-side p{opacity:.88;font-size:.92rem;margin-bottom:18px}
 
-@media (min-width:760px){
+footer{background:var(--navy2);color:#b9c4d6;font-size:.82rem;text-align:center;padding:22px 0}
+footer a{color:#fff}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 18px rgba(11,42,91,.12)}
+.bar .btn{width:100%;min-height:54px;font-size:1.05rem}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+
+@media (min-width:600px){
+  .actions .btn{flex:0 0 auto}
+  .vehicles{grid-template-columns:repeat(3,1fr)}
+  .svc-grid{grid-template-columns:1fr 1fr}
+  .topbar .hide-s{display:inline-flex}
+}
+@media (min-width:900px){
   body{padding-bottom:0}
   .bar{display:none}
-  .hcall{display:inline-flex}
-  .hero .wrap{padding-top:56px;padding-bottom:60px}
-  .card{padding:30px 30px}
-  h1{font-size:40px}
-  h2{font-size:30px}
-  .grid{grid-template-columns:repeat(2,1fr)}
-  .vehicles{grid-template-columns:repeat(3,1fr)}
-  .usp{grid-template-columns:repeat(3,1fr)}
-  .two{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+  .nav .num{display:inline}
+  .hero{padding:60px 0 150px}
+  .hero-grid{grid-template-columns:1.05fr .95fr;gap:50px}
+  .svc-grid{grid-template-columns:repeat(4,1fr)}
+  .why{grid-template-columns:1fr 1fr;gap:60px}
+  .faq-grid{grid-template-columns:1.4fr .8fr;gap:40px}
+  .faq-side{position:sticky;top:90px}
 }
-@media (min-width:1000px){ .grid{grid-template-columns:repeat(4,1fr)} }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="wrap">
-    <a class="brand" href="/" aria-label="Sleepdienst Limburg, naar de homepage">
-      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#f8c300" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16V9h7l3 4h5l3 3v0"/><path d="M3 16h18"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/><path d="M10 9 14 4"/></svg></span>
-      <span><strong>Sleepdienst Limburg</strong><small>Zuid · Midden · Noord</small></span>
-    </a>
-    <a class="hcall" href="tel:+3197010229095"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>097 010 229 095</a>
+<div class="topbar">
+  <div class="container">
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>24/7 bereikbaar</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Zuid-, Midden- en Noord-Limburg</span>
+    <span class="hide-s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Prijs vooraf afgesproken</span>
   </div>
-</header>
+</div>
+
+<div class="navwrap">
+  <div class="container nav">
+    <a class="logo" href="./" aria-label="Sleepdienst Limburg, naar de homepage">
+      <svg viewBox="0 0 40 26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 19V9h11l4 5h8l4 3v2"/><path d="M2 19h33"/><circle cx="8" cy="21" r="2.4"/><circle cx="27" cy="21" r="2.4"/><path d="M17 9l7-7 6 6"/></svg>
+      <span>sleepdienst <em>limburg</em></span>
+    </a>
+    <a class="btn btn-yellow" href="tel:+3197010229095"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Bel nu<span class="num">: 097 010 229 095</span></a>
+  </div>
+</div>
 
 <main>
 <section class="hero" aria-label="Direct hulp">
-  <div class="wrap">
-    <div class="card">
-      <div class="pill"><b>24/7</b> Ook in het weekend en 's nachts</div>
-      <h1>Sleepdienst in Limburg, dag en nacht</h1>
-      <p class="lead">Staat je auto stil in <strong>Maastricht, Heerlen, Sittard, Roermond of Venlo</strong>? Bel ons. We sturen een sleepwagen uit de buurt en spreken <strong>de prijs af voordat we vertrekken</strong>.</p>
-      <a class="call" href="tel:+3197010229095"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>Bel 097 010 229 095</span></a>
-      <ul class="under">
-        <li>Prijs vooraf</li>
-        <li>Geen abonnement</li>
-        <li>Heel Limburg</li>
-      </ul>
+  <div class="container hero-grid">
+    <div>
+      <h1>Sleepdienst in <span>heel Limburg</span>, dag en nacht</h1>
+      <p>Staat je auto stil in <strong>Maastricht, Heerlen, Sittard, Roermond of Venlo</strong>? Bel ons. We sturen een sleepwagen uit de buurt en spreken <strong>de prijs af voordat we vertrekken</strong>.</p>
+      <div class="actions">
+        <a class="btn btn-yellow" href="tel:+3197010229095"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Bel direct: 097 010 229 095</a>
+        <a class="btn btn-navy" href="#werkgebied">Bekijk werkgebied</a>
+      </div>
+      <div class="trust">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Ook 's nachts en in het weekend</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Geen abonnement nodig</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Chauffeurs uit de regio</span>
+      </div>
+    </div>
+    <div class="photo">
+      <picture>
+        <source type="image/webp" srcset="assets/img/sleepwagen-limburg-800.webp 800w, assets/img/sleepwagen-limburg-1200.webp 1200w" sizes="(min-width:900px) 540px, 100vw">
+        <img src="assets/img/sleepwagen-limburg.jpg" width="1200" height="900" alt="Gele sleepwagen met een blauwe auto op de laadvloer en een bestelbus aan de takel">
+      </picture>
+      <div class="badge" aria-hidden="true"><b>24/7</b><small>elke dag</small></div>
     </div>
   </div>
 </section>
 
-<section class="white" id="diensten">
-  <div class="wrap">
-    <h2>Waarmee we je helpen</h2>
-    <p class="intro">Eén telefoontje en we regelen het. Of je nu niet meer wegkomt van de parkeerplaats of je auto na een aanrijding weg moet.</p>
-    <div class="grid">
-      <div class="svc"><h3>Sleepdienst</h3><p>Auto start niet, motor slaat af of er gaat een lampje branden dat je niet vertrouwt. We slepen je auto naar de garage die jij kiest.</p></div>
-      <div class="svc"><h3>Autoambulance</h3><p>Je auto gaat volledig op de laadvloer. Veilig voor elektrische auto's, automaten, lage sportwagens en auto's die niet meer rollen.</p></div>
-      <div class="svc"><h3>Pechhulp</h3><p>Lege accu, lekke band of verkeerd getankt? Soms is het ter plekke te verhelpen. Lukt dat niet, dan gaat de auto meteen mee.</p></div>
-      <div class="svc"><h3>Berging na ongeval</h3><p>Na een aanrijding halen we de schadeauto op en brengen hem naar een schadeherstelbedrijf, je eigen garage of een stalling.</p></div>
+<section class="services" id="diensten" aria-label="Diensten">
+  <div class="container svc-grid">
+    <div class="svc">
+      <div class="svc-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 17V9h8l3 4h6l3 2v2"/><path d="M2 17h20"/><circle cx="6" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg>Sleepdienst</div>
+      <div class="svc-body">
+        <p><b>Auto start niet</b>, motor slaat af of er brandt een lampje dat je niet vertrouwt? We brengen je auto naar de garage die jij kiest.</p>
+        <ul class="ticks"><li>Naar elke garage of dealer</li><li>Ook naar huis of een stalling</li></ul>
+        <a class="btn btn-navy" href="tel:+3197010229095">Bel voor een prijs</a>
+      </div>
+    </div>
+    <div class="svc">
+      <div class="svc-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="13" width="20" height="3" rx="1"/><path d="M6 13l2-4h7l3 4"/><circle cx="6" cy="19" r="1.8"/><circle cx="18" cy="19" r="1.8"/></svg>Autoambulance</div>
+      <div class="svc-body">
+        <p><b>Volledig op de laadvloer.</b> Veilig voor elektrische auto's, automaten, lage sportwagens en auto's die niet meer rollen.</p>
+        <ul class="ticks"><li>EV en hybride</li><li>Schade- en sloopauto's</li></ul>
+        <a class="btn btn-navy" href="tel:+3197010229095">Bel voor een prijs</a>
+      </div>
+    </div>
+    <div class="svc">
+      <div class="svc-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>Pechhulp</div>
+      <div class="svc-body">
+        <p><b>Lege accu, lekke band</b> of verkeerd getankt? Soms is het ter plekke te verhelpen. Lukt dat niet, dan gaat de auto meteen mee.</p>
+        <ul class="ticks"><li>Starthulp bij lege accu</li><li>Reservewiel omzetten</li></ul>
+        <a class="btn btn-navy" href="tel:+3197010229095">Bel voor een prijs</a>
+      </div>
+    </div>
+    <div class="svc">
+      <div class="svc-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>Berging na ongeval</div>
+      <div class="svc-body">
+        <p><b>Na een aanrijding</b> halen we de schadeauto op en brengen hem naar een schadeherstelbedrijf, je eigen garage of een stalling.</p>
+        <ul class="ticks"><li>Ook op landwegen en bedrijfsterreinen</li><li>Bestemming kies jij</li></ul>
+        <a class="btn btn-navy" href="tel:+3197010229095">Bel voor een prijs</a>
+      </div>
     </div>
   </div>
 </section>
 
 <section id="voertuigen">
-  <div class="wrap">
-    <h2>Wat we vervoeren</h2>
-    <p class="intro">Van een kleine stadsauto tot een volle bestelbus. Zeg aan de telefoon wat voor voertuig het is, dan komt de juiste wagen.</p>
+  <div class="container center">
+    <p class="eyebrow">Wat we vervoeren</p>
+    <h2 class="title">Van stadsauto tot <span class="hl">bestelbus</span></h2>
+    <p class="lead">Zeg aan de telefoon wat voor voertuig het is, dan komt de juiste wagen.</p>
     <ul class="vehicles">
       <li>Personenauto's, alle merken</li>
       <li>Elektrische auto's en hybrides</li>
@@ -232,77 +323,91 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offse
   </div>
 </section>
 
-<section class="white" id="hoe">
-  <div class="wrap two">
-    <div>
-      <h2>Zo werkt het</h2>
-      <p class="intro">Geen formulieren en geen wachtrij. Je praat direct met iemand die het regelt.</p>
+<section class="alt" id="hoe">
+  <div class="container">
+    <div class="center">
+      <p class="eyebrow">Zo werkt het</p>
+      <h2 class="title">Eén telefoontje en <span class="hl">het is geregeld</span></h2>
+    </div>
+    <div class="why">
       <ol class="steps">
         <li><strong>Je belt</strong><span>Vertel waar je staat, wat er aan de hand is en waar de auto naartoe moet. Een straatnaam of hectometerpaaltje is genoeg.</span></li>
         <li><strong>Je hoort de prijs</strong><span>Je krijgt een vaste prijs voor de rit. Pas als jij akkoord bent, gaat de sleepwagen rijden.</span></li>
         <li><strong>De chauffeur komt eraan</strong><span>We sturen de wagen die het dichtst bij je is. Blijf op een veilige plek bij je auto.</span></li>
-        <li><strong>Je auto staat waar hij moet zijn</strong><span>Bij je garage, de dealer of thuis op de oprit. Jij mag meestal meerijden.</span></li>
+        <li><strong>Je auto staat waar hij moet zijn</strong><span>Bij je garage, de dealer of thuis op de oprit. Meestal mag je meerijden.</span></li>
       </ol>
-    </div>
-    <div class="usp" style="margin-top:6px">
-      <div><strong>Lokale chauffeurs</strong><span>We werken met vaste sleepbedrijven in Zuid-, Midden- en Noord-Limburg. Mensen die de wegen hier kennen.</span></div>
-      <div><strong>Eerst de prijs, dan de rit</strong><span>Geen verrassing achteraf. Wat we aan de telefoon afspreken, betaal je.</span></div>
-      <div><strong>Ook zonder pechhulp&shy;abonnement</strong><span>Geen lid van een pechhulpclub of valt je rit buiten de dekking? Je kunt ons gewoon bellen.</span></div>
+      <div class="features">
+        <div class="feat"><div class="fi" style="background:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><div><h3>Lokale chauffeurs</h3><p>We werken met vaste sleepbedrijven in Zuid-, Midden- en Noord-Limburg. Mensen die de wegen hier kennen.</p></div></div>
+        <div class="feat"><div class="fi" style="background:var(--green)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h15v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/></svg></div><div><h3>Eerst de prijs, dan de rit</h3><p>Geen verrassing achteraf. Wat we aan de telefoon afspreken, betaal je.</p></div></div>
+        <div class="feat"><div class="fi" style="background:var(--yellow2)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><div><h3>Ook zonder pechhulpabonnement</h3><p>Geen lid van een pechhulpclub of valt je rit buiten de dekking? Je kunt ons gewoon bellen.</p></div></div>
+        <div class="feat"><div class="fi" style="background:var(--navy)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><h3>Dag en nacht</h3><p>Ook op zondag, op feestdagen en midden in de nacht neemt er iemand op.</p></div></div>
+      </div>
     </div>
   </div>
 </section>
 
 <section id="werkgebied">
-  <div class="wrap">
-    <h2>Werkgebied: heel Nederlands Limburg</h2>
-    <p class="intro">Van de Maasvallei tot de Peel en van het Heuvelland tot de Duitse grens. Dit zijn de plaatsen waar we het vaakst rijden:</p>
+  <div class="container">
+    <p class="eyebrow">Werkgebied</p>
+    <h2 class="title">Heel Nederlands <span class="hl">Limburg</span></h2>
+    <p class="lead">Van de Maasvallei tot de Peel en van het Heuvelland tot de Duitse grens. Dit zijn de plaatsen waar we het vaakst rijden:</p>
     <ul class="towns">
       <li class="big">Maastricht</li><li class="big">Venlo</li><li class="big">Heerlen</li><li class="big">Sittard-Geleen</li><li class="big">Roermond</li>
       <li>Weert</li><li>Venray</li><li>Kerkrade</li><li>Landgraaf</li><li>Brunssum</li><li>Valkenburg</li><li>Meerssen</li><li>Stein</li><li>Beek</li><li>Echt</li><li>Maasgouw</li><li>Leudal</li><li>Peel en Maas</li><li>Horst aan de Maas</li><li>Gennep</li><li>Nederweert</li><li>Eijsden-Margraten</li><li>Gulpen-Wittem</li><li>Vaals</li><li>Simpelveld</li><li>Voerendaal</li><li>Beekdaelen</li>
     </ul>
-    <p class="roads">Ook bij pech op of naast <b>A2</b> <b>A73</b> <b>A76</b> <b>A79</b> <b>A67</b> en de <b>N280</b>, <b>N293</b> en <b>N271</b>.</p>
+    <p class="roads">Ook bij pech op of naast <b>A2</b> <b>A73</b> <b>A76</b> <b>A79</b> <b>A67</b> en de <b>N280</b> <b>N293</b> <b>N271</b>.</p>
   </div>
 </section>
 
-<section class="white prose" id="over">
-  <div class="wrap">
-    <h2>Pech in Limburg: waarom bellen met een regionale sleepdienst</h2>
+<section class="cta">
+  <div class="container">
+    <h2>Sta je nu <span class="hl">stil</span>?</h2>
+    <p>Bel ons en vertel waar je bent. Binnen een paar minuten weet je wat het kost en wanneer de sleepwagen er is.</p>
+    <a class="btn btn-yellow" href="tel:+3197010229095"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Bel 097 010 229 095</a>
+  </div>
+</section>
+
+<section class="prose" id="over">
+  <div class="container">
+    <p class="eyebrow">Over ons</p>
+    <h2 class="title">Waarom een <span class="hl">regionale</span> sleepdienst</h2>
     <p>Limburg is een lange provincie. Van Mook bovenin tot Eijsden onderin is het bijna 150 kilometer. Een landelijke dienst stuurt soms een wagen die eerst een uur moet rijden. Wij werken met sleepbedrijven die zelf in de regio zitten: in het Heuvelland, rond Sittard en Roermond, en in Noord-Limburg rond Venlo en Venray. Daardoor staat er bijna altijd een wagen in de buurt.</p>
     <p>Veel ritten zijn heel gewoon: een auto die 's ochtends niet start in een wijk in Heerlen, een koppeling die het begeeft op de Noorderbrug in Maastricht, of een bestelbus die stilvalt op een bedrijventerrein in Venlo. Soms is het ingewikkelder, bijvoorbeeld een elektrische auto die niet meer uit de parkeerstand wil, of een auto die na een ongeluk op een landweg in het Heuvelland staat. Voor elke situatie kiezen we de wagen die past.</p>
     <p>Moet de auto naar een garage buiten Limburg, bijvoorbeeld naar je dealer in Eindhoven of naar huis in een andere provincie? Ook dat regelen we. Je hoort vooraf wat het kost.</p>
   </div>
 </section>
 
-<section class="faq" id="vragen">
-  <div class="wrap">
-    <h2>Veelgestelde vragen</h2>
-    <p class="intro">Staat je vraag er niet tussen? Bel gerust, ook voor alleen een prijs.</p>
-    <details><summary>Hoe snel is er een sleepwagen bij me in Limburg?</summary><p>We sturen de chauffeur die het dichtst bij je staat. Je hoort aan de telefoon hoe lang het ongeveer duurt, zodat je weet waar je aan toe bent. In de steden gaat dat meestal sneller dan in het buitengebied.</p></details>
-    <details><summary>Wat kost het om mijn auto te laten slepen?</summary><p>Dat hangt af van waar je staat, waar de auto naartoe moet en wat voor voertuig het is. Je krijgt aan de telefoon een vaste prijs en pas als je akkoord bent, vertrekt de sleepwagen.</p></details>
-    <details><summary>Ik sta met pech op de A2, A73 of A76. Wat nu?</summary><p>Ga achter de vangrail staan en bel 112 als er gevaar is. Op de snelweg stuurt Rijkswaterstaat vaak eerst een berger om je auto naar een veilige plek te zetten. Daarna kunnen wij de auto ophalen en naar jouw garage of naar huis brengen.</p></details>
-    <details><summary>Heb ik een abonnement nodig?</summary><p>Nee. Je belt, we spreken de prijs af en je betaalt alleen deze rit. Geen lidmaatschap en geen kleine lettertjes.</p></details>
-    <details><summary>Kunnen jullie een elektrische auto of automaat vervoeren?</summary><p>Ja. Een elektrische auto of een automaat gaat volledig op de laadvloer van de autoambulance, zodat er niets meedraait tijdens het rijden.</p></details>
-    <details><summary>Mag de auto naar mijn eigen garage, ook buiten Limburg?</summary><p>Ja. Jij kiest waar de auto heen gaat: je eigen garage, de dealer, een schadeherstelbedrijf of gewoon je oprit. Ook een rit naar een andere provincie kan, de prijs spreken we vooraf af.</p></details>
-  </div>
-</section>
-
-<section class="final">
-  <div class="wrap">
-    <h2>Sta je nu stil?</h2>
-    <p>Bel ons en vertel waar je bent. Binnen een paar minuten weet je wat het kost en wanneer de sleepwagen er is.</p>
-    <a class="call" href="tel:+3197010229095"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>Bel 097 010 229 095</span></a>
+<section class="faq alt" id="vragen">
+  <div class="container">
+    <div class="center" style="margin-bottom:34px">
+      <p class="eyebrow">Veelgestelde vragen</p>
+      <h2 class="title">Wat mensen ons <span class="hl">vaak vragen</span></h2>
+    </div>
+    <div class="faq-grid">
+      <div>
+        <details><summary>Hoe snel is er een sleepwagen bij me in Limburg?</summary><p>We sturen de chauffeur die het dichtst bij je staat. Je hoort aan de telefoon hoe lang het ongeveer duurt, zodat je weet waar je aan toe bent. In de steden gaat dat meestal sneller dan in het buitengebied.</p></details>
+        <details><summary>Wat kost het om mijn auto te laten slepen?</summary><p>Dat hangt af van waar je staat, waar de auto naartoe moet en wat voor voertuig het is. Je krijgt aan de telefoon een vaste prijs en pas als je akkoord bent, vertrekt de sleepwagen.</p></details>
+        <details><summary>Ik sta met pech op de A2, A73 of A76. Wat nu?</summary><p>Ga achter de vangrail staan en bel 112 als er gevaar is. Op de snelweg stuurt Rijkswaterstaat vaak eerst een berger om je auto naar een veilige plek te zetten. Daarna kunnen wij de auto ophalen en naar jouw garage of naar huis brengen.</p></details>
+        <details><summary>Heb ik een abonnement nodig?</summary><p>Nee. Je belt, we spreken de prijs af en je betaalt alleen deze rit. Geen lidmaatschap en geen kleine lettertjes.</p></details>
+        <details><summary>Kunnen jullie een elektrische auto of automaat vervoeren?</summary><p>Ja. Een elektrische auto of een automaat gaat volledig op de laadvloer van de autoambulance, zodat er niets meedraait tijdens het rijden.</p></details>
+        <details><summary>Mag de auto naar mijn eigen garage, ook buiten Limburg?</summary><p>Ja. Jij kiest waar de auto heen gaat: je eigen garage, de dealer, een schadeherstelbedrijf of gewoon je oprit. Ook een rit naar een andere provincie kan, de prijs spreken we vooraf af.</p></details>
+      </div>
+      <aside class="faq-side">
+        <h3>Liever direct iemand spreken?</h3>
+        <p>Bel ons, ook als je alleen wilt weten wat het kost. Je zit nergens aan vast.</p>
+        <a class="btn btn-yellow" href="tel:+3197010229095" style="width:100%">Bel 097 010 229 095</a>
+      </aside>
+    </div>
   </div>
 </section>
 </main>
 
 <footer>
-  <div class="wrap">
-    © 2026 Sleepdienst Limburg · Bereikbaar 24/7 · <a href="tel:+3197010229095">097 010 229 095</a> · <a href="privacy/">Privacy</a>
-  </div>
+  <div class="container">© 2026 Sleepdienst Limburg · Bereikbaar 24/7 · <a href="tel:+3197010229095">097 010 229 095</a> · <a href="privacy/">Privacy</a></div>
 </footer>
 
 <div class="bar">
-  <a class="call" href="tel:+3197010229095"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>Bel nu: 097 010 229 095</span></a>
+  <a class="btn btn-yellow" href="tel:+3197010229095"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Bel nu: 097 010 229 095</a>
 </div>
 
 </body>
