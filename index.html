@@ -73,26 +73,26 @@
   ]
 }
 </script>
-<link rel="preload" href="assets/fonts/poppins-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/barlow-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:'Poppins';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/poppins-400-latin.woff2) format('woff2')}
-@font-face{font-family:'Poppins';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/poppins-700-latin.woff2) format('woff2')}
-@font-face{font-family:'Poppins';font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/poppins-800-latin.woff2) format('woff2')}
-@font-face{font-family:'Poppins';font-style:italic;font-weight:800;font-display:swap;src:url(assets/fonts/poppins-800i-latin.woff2) format('woff2')}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/barlow-400-latin.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/barlow-600-latin.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/barlow-800-latin.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-style:italic;font-weight:800;font-display:swap;src:url(assets/fonts/barlow-800i-latin.woff2) format("woff2")}
 :root{--navy:#0b2a5b;--navy2:#071d40;--blue:#1565c0;--blue2:#0d47a1;--sky:#e8f3fd;--yellow:#ffc928;--yellow2:#f2b705;--red:#e53935;--green:#2eb872;--text:#1d2b3f;--muted:#5d6b80;--line:#e2e8f0;--r:14px;--shadow:0 18px 45px rgba(11,42,91,.12)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:Poppins,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#fff;color:var(--text);line-height:1.6;overflow-x:hidden;padding-bottom:84px}
+body{font-family:Barlow,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#fff;color:var(--text);line-height:1.55;font-size:17px;overflow-x:hidden;padding-bottom:84px}
 a{color:inherit;text-decoration:none}
 img,svg{display:block;max-width:100%}
 .container{width:min(calc(100% - 32px),1180px);margin:auto}
 .ico{width:20px;height:20px;flex:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:0 22px;border-radius:10px;font-weight:700;font-size:.98rem;border:2px solid transparent;transition:.2s;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:0 22px;border-radius:10px;font-weight:600;font-size:.98rem;border:2px solid transparent;transition:.2s;white-space:nowrap}
 .btn-yellow{background:var(--yellow);color:var(--navy)}.btn-yellow:hover{background:var(--yellow2);transform:translateY(-2px)}
 .btn-navy{background:var(--navy);color:#fff}.btn-navy:hover{background:var(--navy2);transform:translateY(-2px)}
 .hl{position:relative;display:inline-block;z-index:0}
 .hl:before{content:"";position:absolute;inset:-4px -10px;border:2.5px solid var(--yellow);border-radius:50%;transform:rotate(-3deg);z-index:-1}
-.eyebrow{color:var(--blue);font-weight:700;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+.eyebrow{color:var(--blue);font-weight:600;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
 h2.title{font-size:clamp(1.6rem,3.4vw,2.4rem);line-height:1.2;color:var(--navy);font-weight:800}
 .lead{color:var(--muted);max-width:680px;margin-top:10px}
 .center{text-align:center}.center .lead{margin-left:auto;margin-right:auto}
@@ -128,7 +128,7 @@ section{padding:64px 0}
 .photo img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:50% 80%;border-radius:18px;border:5px solid rgba(255,255,255,.18);box-shadow:0 25px 40px rgba(7,29,64,.35)}
 .badge{position:absolute;left:-6px;top:-14px;width:96px;height:96px;border-radius:50%;background:var(--navy);border:4px solid var(--yellow);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-8deg);box-shadow:0 10px 20px rgba(7,29,64,.35);line-height:1}
 .badge b{font-size:1.5rem;font-weight:800;font-style:italic;color:var(--yellow)}
-.badge small{font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-top:3px}
+.badge small{font-size:.62rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-top:3px}
 
 /* services */
 .services{position:relative;z-index:2;margin-top:-100px;padding:0 0 30px}
@@ -147,7 +147,7 @@ section{padding:64px 0}
 
 /* vehicles */
 .vehicles{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:30px;text-align:left}
-.vehicles li{background:var(--sky);border-radius:12px;padding:13px 14px;font-weight:700;font-size:.9rem;color:var(--navy);line-height:1.3;display:flex;gap:9px;align-items:flex-start}
+.vehicles li{background:var(--sky);border-radius:12px;padding:13px 14px;font-weight:600;font-size:.9rem;color:var(--navy);line-height:1.3;display:flex;gap:9px;align-items:flex-start}
 .vehicles li:before{content:"";flex:none;width:8px;height:8px;margin-top:6px;border-radius:50%;background:var(--yellow2)}
 
 /* steps + why */
@@ -167,7 +167,7 @@ section{padding:64px 0}
 
 /* area */
 .towns{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin-top:28px}
-.towns li{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:700;font-size:.85rem;color:var(--navy)}
+.towns li{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:600;font-size:.85rem;color:var(--navy)}
 .towns li.big{background:var(--blue);border-color:var(--blue);color:#fff}
 .roads{margin-top:20px;font-size:.92rem;color:var(--muted)}
 .roads b{display:inline-block;background:var(--red);color:#fff;border-radius:6px;padding:1px 8px;margin:3px 2px 3px 0;font-size:.8rem}
@@ -186,7 +186,7 @@ section{padding:64px 0}
 /* faq */
 .faq-grid{display:grid;gap:30px;margin-top:10px}
 .faq details{border:1.5px solid var(--blue);border-radius:10px;margin-bottom:12px;background:#fff;overflow:hidden}
-.faq summary{cursor:pointer;list-style:none;padding:15px 18px;font-weight:700;color:var(--navy);display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:.95rem}
+.faq summary{cursor:pointer;list-style:none;padding:15px 18px;font-weight:600;color:var(--navy);display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:.95rem}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary:after{content:"";flex:none;width:10px;height:10px;border-right:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(45deg);transition:.2s;margin-top:-4px}
 .faq details[open] summary{background:var(--blue);color:#fff}
